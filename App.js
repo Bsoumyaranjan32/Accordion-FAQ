@@ -1,0 +1,15 @@
+let faqItems = document.querySelectorAll(".faq-item");
+
+faqItems.forEach(item => {
+    let question = item.querySelector(".faq-question");
+
+    question.addEventListener("click", () => {
+        faqItems.forEach(i => {
+            if (i !== item) {
+                i.classList.remove("active");
+            }
+        });
+
+        item.classList.toggle("active");
+    });
+});
