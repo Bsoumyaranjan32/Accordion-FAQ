@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accordion / FAQ</title>
+    <!-- Link to the stylesheet that styles the FAQ accordion -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!--
+        Main FAQ container
+        - Contains a heading and multiple .faq-item blocks
+        - Each .faq-item has a .faq-question and a .faq-answer
+        - JavaScript toggles the .active class on .faq-item to show/hide answers
+    -->
+    <div id="faq-container">
+        <h2>Frequently Asked Questions</h2>
+
+        <!-- FAQ item 1: JavaScript -->
+        <div class="faq-item">
+            <!-- Clickable question header; JS attaches click listener to this -->
+            <div class="faq-question">
+                <h3>What is JavaScript ?</h3>
+            </div>
+
+            <!-- Hidden answer by default; becomes visible when .faq-item has .active -->
+            <div class="faq-answer">
+                <p>JavaScript is a popular programming language used to create interactive and dynamic content on websites. It runs on both the client-side (browser) and server-side.</p>
+            </div>
+        </div>
+
+        <!-- FAQ item 2: HTML -->
+        <div class="faq-item">
+            <div class="faq-question">
+                <h3>What is HTML ?</h3>
+            </div>
+
+            <div class="faq-answer">
+                <p>HTML stands for HyperText Markup Language. It is the standard markup language used to create the structure and layout of a webpage.</p>
+            </div>
+        </div>
+
+        <!-- FAQ item 3: CSS -->
+        <div class="faq-item">
+            <div class="faq-question">
+                <h3>What is CSS ?</h3>
+            </div>
+
+            <div class="faq-answer">
+                <p>CSS stands for Cascading Style Sheets. It is used to design and style the layout of a webpage, including altering the font, color, shapes, and overall presentation.</p>
+            </div>
+        </div>
+
+    </div>
+    
+    <!-- Include the JavaScript that implements accordion behavior -->
+    <script src="App.js"></script>
+</body>
+</html>

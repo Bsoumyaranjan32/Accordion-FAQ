@@ -1,0 +1,89 @@
+
+/*
+  style.css
+  - Styles for the FAQ accordion UI
+  - Uses a simple show/hide technique by toggling .active on .faq-item
+*/
+
+/* Reset and base typography */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Center the FAQ container vertically/horizontally */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #c77dff;
+}
+
+/* The main white card that holds the questions */
+#faq-container {
+    width: 600px;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+}
+
+/* Heading spacing and size */
+h2 {
+    margin-bottom: 30px;
+    font-size: 1.6rem;
+    text-align: center;
+}
+
+/* Each FAQ item divider */
+.faq-item {
+    border-bottom: 1px solid #bbbbbb;
+}
+
+/* Question header styles - clickable area */
+.faq-question {
+    padding: 15px;
+    cursor: pointer; /* indicates interactivity */
+    position: relative; /* needed for the +/- pseudo element */
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Add a plus sign to the right of the question when closed */
+.faq-question::after {
+    position: absolute;
+    content: "+";
+    top: 15%;
+    right: 20px;
+    font-size: 1.7rem;
+}
+
+/* When the item is active, change the symbol to a minus */
+.faq-item.active .faq-question::after {
+    content: "-";
+    font-size: 2rem;
+}
+
+/*
+  Answer block
+  - Default: hidden using max-height:0 and overflow:hidden
+  - When .faq-item has .active, increase max-height and add bottom padding
+  - The transition creates a simple slide-down animation
+*/
+.faq-answer {
+    max-height: 0;
+    padding: 0 20px 0 15px;
+    overflow: hidden;
+    color: #555;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    will-change: max-height, padding;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 500px; /* large enough to reveal most answers */
+    padding: 0 20px 15px 15px;
+}
